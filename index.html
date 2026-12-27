@@ -55,172 +55,157 @@ if('serviceWorker' in navigator){
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--amber:#facc15;--line:rgba(255,255,255,.08);--card:rgba(24,24,27,.72)}
+:root{--amber:#facc15;--red:#dc2626;--ink:#fafafa;--dim:rgba(255,255,255,.62);--line:rgba(255,255,255,.1)}
 *{-webkit-tap-highlight-color:transparent;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:'Rubik',system-ui,sans-serif;color:#fff;min-height:100dvh;
-  background:radial-gradient(60rem 30rem at 50% -10rem,rgba(250,204,21,.13),transparent 70%),radial-gradient(40rem 25rem at 50% 120%,rgba(220,38,38,.10),transparent 70%),#09090b;
-  background-attachment:fixed}
-.wrap{max-width:62rem;margin:0 auto;padding:max(1.25rem,env(safe-area-inset-top)) 1.25rem max(2rem,env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.brand{display:flex;align-items:center;gap:.6rem;font-weight:900;font-size:1.15rem}
-.brand .logo{width:2.6rem;height:2.6rem;border-radius:.9rem;display:grid;place-items:center;font-size:1.4rem;
-  background:linear-gradient(160deg,rgba(250,204,21,.25),rgba(250,204,21,.04));border:1px solid rgba(250,204,21,.3)}
-nav a{color:rgba(255,255,255,.65);text-decoration:none;font-size:.9rem;margin-inline-start:1.1rem}
+body{margin:0;font-family:'Rubik',system-ui,sans-serif;color:var(--ink);background:#0c0c0e;line-height:1.65}
+.wrap{max-width:58rem;margin:0 auto;padding:max(1.1rem,env(safe-area-inset-top)) 1.25rem max(2.5rem,env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:900;font-size:1.1rem}.brand span{color:var(--amber)}
+nav a{color:var(--dim);text-decoration:none;font-size:.92rem;margin-inline-start:1.1rem}
 nav a:hover{color:#fff}
-.hero{text-align:center;padding:3.2rem 0 1rem}
-.hero .big{font-size:4.2rem;line-height:1}
-h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:900;margin:.8rem 0 .4rem;letter-spacing:-.02em}
-.hero p{color:rgba(255,255,255,.65);font-size:clamp(1rem,2.6vw,1.25rem);margin:0 auto;max-width:38rem;line-height:1.6}
-.cta{display:inline-block;margin-top:1.8rem;background:linear-gradient(180deg,#fde047,#eab308);color:#111;
-  font-weight:900;font-size:1.3rem;padding:1rem 2.6rem;border-radius:1.1rem;text-decoration:none;
-  box-shadow:0 14px 36px -12px rgba(250,204,21,.6),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .12s ease,filter .15s ease}
-.cta:hover{filter:brightness(1.07)} .cta:active{transform:scale(.97)}
-.cta small{display:block;font-size:.85rem;font-weight:700;opacity:.7;margin-top:.15rem}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1.4rem}
-.chip{background:rgba(39,39,42,.7);border:1px solid var(--line);border-radius:999px;padding:.35rem .85rem;font-size:.85rem}
-section{margin-top:3.4rem}
-h2{font-size:1.7rem;font-weight:900;text-align:center;margin:0 0 1.4rem}
-.steps,.feats{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:1.4rem;padding:1.4rem;backdrop-filter:blur(12px)}
-.card .n{width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.15rem;
-  background:linear-gradient(180deg,#fde047,#eab308);color:#111;margin-bottom:.8rem}
-.card h3{margin:0 0 .45rem;font-size:1.12rem}
-.card p{margin:0;color:rgba(255,255,255,.65);line-height:1.6;font-size:.97rem}
-.card .ic{font-size:1.7rem;margin-bottom:.6rem}
-.shots{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}
-.shots figure{margin:0;text-align:center}
-.shots img{width:100%;border-radius:1.1rem;border:1px solid var(--line);display:block}
-.shots figcaption{color:rgba(255,255,255,.55);font-size:.85rem;margin-top:.5rem}
-.privacy{text-align:center}
-.privacy p{color:rgba(255,255,255,.7);line-height:1.7;max-width:42rem;margin:0 auto}
-footer{margin-top:3.6rem;text-align:center;color:rgba(255,255,255,.5);font-size:.92rem;line-height:2}
-footer a{color:rgba(255,255,255,.75)}
-
-/* --- alive --- */
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
-@keyframes pulse-ring{0%{transform:scale(.75);opacity:.7}100%{transform:scale(1.6);opacity:0}}
-@keyframes wave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
-@keyframes gradmove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes blinkdot{0%,100%{opacity:1}50%{opacity:.25}}
-.hero .big{animation:floaty 3.2s ease-in-out infinite;display:inline-block;filter:drop-shadow(0 14px 24px rgba(250,204,21,.35))}
-h1{background:linear-gradient(90deg,#fff,#fde047,#fca5a5,#fff);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradmove 7s ease infinite}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-.card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-.card:hover{transform:translateY(-5px);border-color:rgba(250,204,21,.45);box-shadow:0 18px 34px -18px rgba(250,204,21,.45)}
-.chip{transition:transform .15s ease}.chip:hover{transform:translateY(-2px) scale(1.05)}
-.shots figure{transition:transform .2s ease}.shots figure:hover{transform:translateY(-4px) rotate(-.6deg)}
-.shots img{transition:box-shadow .2s ease}.shots figure:hover img{box-shadow:0 20px 36px -18px rgba(0,0,0,.8)}
-.demo{margin:2.2rem auto 0;max-width:26rem;background:var(--card);border:1px solid var(--line);border-radius:1.6rem;padding:1.5rem;backdrop-filter:blur(12px)}
-.demo .who{font-size:.9rem;color:rgba(255,255,255,.6)}
-.demo .who b{color:#fff}
-.onair{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:#ef4444;margin-inline-end:.35rem;animation:blinkdot 1.1s infinite}
-.ptt-wrap{position:relative;width:8.5rem;height:8.5rem;margin:1.1rem auto .4rem}
-.ptt-ring{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(239,68,68,.65);opacity:0;pointer-events:none}
-.demo.live .ptt-ring{animation:pulse-ring 1.4s ease-out infinite}
-.demo.live .ptt-ring.r2{animation-delay:.45s}.demo.live .ptt-ring.r3{animation-delay:.9s}
-.ptt{position:absolute;inset:.9rem;border-radius:50%;border:none;cursor:pointer;color:#fff;font-family:inherit;
-  font-weight:900;font-size:1.05rem;line-height:1.25;background:radial-gradient(circle at 35% 30%,#f87171,#dc2626 65%,#991b1b);
-  box-shadow:0 16px 32px -12px rgba(220,38,38,.75),inset 0 2px 3px rgba(255,255,255,.45);transition:transform .1s ease;touch-action:none;user-select:none;-webkit-user-select:none}
-.ptt:active,.demo.live .ptt{transform:scale(.94)}
-.waves{display:flex;gap:.3rem;justify-content:center;align-items:center;height:2.2rem;margin-top:.6rem}
-.waves i{width:.34rem;height:2rem;border-radius:999px;background:linear-gradient(180deg,#fde047,#ef4444);transform:scaleY(.18);opacity:.35}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;padding:3rem 0 1rem}
+@media(max-width:44rem){.hero{grid-template-columns:1fr;text-align:center}}
+.kicker{color:var(--amber);font-weight:700;font-size:.92rem;letter-spacing:.04em}
+h1{font-size:clamp(2.1rem,5.6vw,3.3rem);font-weight:900;line-height:1.15;margin:.5rem 0 .8rem;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--red)}
+.hero p{color:var(--dim);font-size:1.12rem;margin:0 0 1.6rem;max-width:30rem}
+@media(max-width:44rem){.hero p{margin-inline:auto}}
+.cta{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:1.18rem;padding:.95rem 2.2rem;border-radius:999px;text-decoration:none;box-shadow:0 12px 28px -12px rgba(220,38,38,.8);transition:transform .12s ease,background .15s ease}
+.cta:hover{background:#ef4444}.cta:active{transform:scale(.97)}
+.cta-note{display:block;margin-top:.6rem;color:var(--dim);font-size:.88rem}
+.phone{justify-self:center;width:min(17rem,78vw);border:1px solid var(--line);border-radius:2rem;padding:.55rem;background:#17171a;transform:rotate(2deg);box-shadow:0 30px 50px -25px rgba(0,0,0,.9)}
+.phone img{width:100%;display:block;border-radius:1.6rem}
+.phone figcaption{text-align:center;color:var(--dim);font-size:.82rem;padding:.55rem 0 .3rem}
+section{margin-top:3.6rem}
+h2{font-size:1.55rem;font-weight:900;margin:0 0 1rem}
+h2::before{content:"";display:block;width:2.4rem;height:.28rem;border-radius:99px;background:var(--amber);margin-bottom:.7rem}
+.story p{color:var(--dim);max-width:40rem;font-size:1.05rem}
+.story b{color:#fff}
+ol.how{padding-inline-start:1.3rem;color:var(--dim);font-size:1.05rem;max-width:38rem}
+ol.how li{margin:.55rem 0}ol.how b{color:#fff}
+ul.feats{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.4rem 2rem;color:var(--dim)}
+ul.feats li{padding:.65rem 0;border-bottom:1px dashed var(--line)}
+ul.feats b{color:#fff}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1rem}
+.shots figure{margin:0;transition:transform .2s ease}
+.shots figure:nth-child(odd){transform:rotate(-1deg)}
+.shots figure:nth-child(even){transform:rotate(1deg)}
+.shots figure:hover{transform:rotate(0) translateY(-4px)}
+.shots img{width:100%;display:block;border-radius:1rem;border:1px solid var(--line)}
+.shots figcaption{color:var(--dim);font-size:.84rem;margin-top:.45rem;text-align:center}
+.demo{margin-top:1.6rem;border:1px solid var(--line);border-radius:1.4rem;padding:1.4rem;text-align:center;background:#121214}
+.demo .who{color:var(--dim);font-size:.92rem}.demo .who b{color:#fff}
+.onair{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--red);margin-inline-end:.35rem;animation:blink 1.1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.ptt-wrap{position:relative;width:8rem;height:8rem;margin:1rem auto .3rem}
+.ptt-ring{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(220,38,38,.6);opacity:0;pointer-events:none}
+.demo.live .ptt-ring{animation:ring 1.4s ease-out infinite}
+.demo.live .r2{animation-delay:.45s}.demo.live .r3{animation-delay:.9s}
+@keyframes ring{0%{transform:scale(.75);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+.ptt{position:absolute;inset:.85rem;border-radius:50%;border:none;cursor:pointer;color:#fff;font-family:inherit;font-weight:900;font-size:1rem;line-height:1.3;background:radial-gradient(circle at 35% 30%,#f87171,#dc2626 65%,#991b1b);box-shadow:0 14px 28px -12px rgba(220,38,38,.8),inset 0 2px 3px rgba(255,255,255,.4);transition:transform .1s ease;touch-action:none;user-select:none;-webkit-user-select:none}
+.demo.live .ptt{transform:scale(.94)}
+.waves{display:flex;gap:.3rem;justify-content:center;align-items:center;height:2rem}
+.waves i{width:.32rem;height:1.8rem;border-radius:99px;background:var(--amber);transform:scaleY(.18);opacity:.3}
 .demo.live .waves i{opacity:1;animation:wave .7s ease-in-out infinite}
-.waves i:nth-child(2){animation-delay:.08s}.waves i:nth-child(3){animation-delay:.16s}.waves i:nth-child(4){animation-delay:.24s}
-.waves i:nth-child(5){animation-delay:.32s}.waves i:nth-child(6){animation-delay:.4s}.waves i:nth-child(7){animation-delay:.48s}
-.demo .hint{font-size:.85rem;color:rgba(255,255,255,.5);margin-top:.4rem}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
-}
+.waves i:nth-child(2){animation-delay:.08s}.waves i:nth-child(3){animation-delay:.16s}.waves i:nth-child(4){animation-delay:.24s}.waves i:nth-child(5){animation-delay:.32s}.waves i:nth-child(6){animation-delay:.4s}.waves i:nth-child(7){animation-delay:.48s}
+@keyframes wave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+.end{text-align:center;margin-top:4rem}
+.end p{color:var(--dim)}
+footer{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--dim);font-size:.9rem;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;justify-content:space-between}
+footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}.phone,.shots figure{transform:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="brand"><span class="logo">📻</span> ווקי-טוקי</div>
-  <nav>
-    <a href="#how">איך זה עובד</a>
-    <a href="#features">תכונות</a>
-    <a href="#screenshots">צילומי מסך</a>
-    <a href="https://github.com/dor2500/walkie-talkie">GitHub</a>
-  </nav>
+  <div class="brand">ווקי<span>-</span>טוקי</div>
+  <nav><a href="#how">איך זה עובד</a><a href="#screenshots">צילומי מסך</a><a href="https://github.com/dor2500/walkie-talkie">GitHub</a></nav>
 </header>
 
 <div class="hero">
-  <div class="big">📻</div>
-  <h1>ווקי-טוקי בדפדפן בעברית</h1>
-  <p>לוחצים, מדברים, וכולם שומעים. יוצרים חדר, שולחים קישור לחברים ומדברים מיד — כמו מכשיר קשר, רק בלי מכשיר.</p>
-  <a class="cta" href="app/">🎙️ פתחו את הווקי-טוקי<small>בלי התקנה · בלי הרשמה · חינם</small></a>
-  <div class="chips">
-    <span class="chip">👥 עד 10 בחדר</span>
-    <span class="chip">📹 שיחת וידאו</span>
-    <span class="chip">💬 צ'אט</span>
-    <span class="chip">🔳 QR</span>
-    <span class="chip">🔒 P2P WebRTC</span>
+  <div>
+    <div class="kicker">מכשיר קשר, בתוך הדפדפן</div>
+    <h1>לחץ. דבר.<br><em>כולם שומעים.</em></h1>
+    <p>בניתי ווקי-טוקי שרץ בדפדפן של הטלפון. פותחים חדר, שולחים קישור לחברים, ומדברים — בלי להתקין כלום ובלי להירשם לשום דבר.</p>
+    <a class="cta" href="app/">פתחו את הווקי-טוקי</a>
+    <span class="cta-note">חינם · עובד בטלפון ובמחשב · עד 10 אנשים בחדר</span>
   </div>
-  <div class="demo" id="demo">
-    <div class="who"><span class="onair"></span><b id="demoWho">מוכן לשידור</b> · הדגמה בלי מיקרופון</div>
-    <div class="ptt-wrap">
-      <span class="ptt-ring"></span><span class="ptt-ring r2"></span><span class="ptt-ring r3"></span>
-      <button class="ptt" id="pttBtn" type="button" aria-label="החזיקו כדי לדמות שידור">🎙️<br>לחץ ודבר</button>
-    </div>
-    <div class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="hint">החזיקו את הכפתור — ככה זה מרגיש בחדר אמיתי</div>
-  </div>
+  <figure class="phone">
+    <img src="screenshots/5-on-air.png" alt="שידור בווקי-טוקי עם הכפתור האדום">
+    <figcaption>ככה זה נראה כשמשדרים</figcaption>
+  </figure>
 </div>
 
-<section class="reveal" id="how">
+<section class="story reveal">
+  <h2>למה בניתי את זה</h2>
+  <p>לפעמים צריך לדבר עם כמה אנשים בבת אחת — בטיול, באירוע, בעבודה, או סתם בבית כשמישהו בקומה אחרת. שיחת טלפון זה מסורבל, והודעות קוליות זה לא אותו דבר.</p>
+  <p>אז עשיתי את הדבר הכי פשוט: <b>קישור אחד, כפתור אדום אחד.</b> מי שפותח את הקישור נמצא בחדר. מחזיקים את הכפתור ומדברים, כולם רואים מי מדבר. זהו.</p>
+</section>
+
+<section id="how" class="reveal">
   <h2>איך זה עובד</h2>
-  <div class="steps">
-    <div class="card"><div class="n">1</div><h3>יוצרים חדר</h3><p>פותחים את הווקי-טוקי, כותבים שם ולוחצים "צור ווקי-טוקי".</p></div>
-    <div class="card"><div class="n">2</div><h3>שולחים קישור</h3><p>מקבלים קישור הזמנה עם קוד כניסה מובנה — שולחים בוואטסאפ או מציגים QR.</p></div>
-    <div class="card"><div class="n">3</div><h3>מדברים</h3><p>החברים פותחים, כותבים שם, לוחצים "הצטרף" — ומחזיקים את הכפתור האדום כדי לשדר. כולם רואים מי מדבר.</p></div>
+  <ol class="how">
+    <li><b>יוצרים חדר</b> — כותבים שם ולוחצים "צור ווקי-טוקי".</li>
+    <li><b>שולחים קישור</b> — בוואטסאפ, או מציגים QR שיסרקו.</li>
+    <li><b>מדברים</b> — החברים כותבים שם, לוחצים "הצטרף", ומחזיקים את הכפתור האדום כדי לשדר.</li>
+  </ol>
+  <div class="demo" id="demo">
+    <div class="who"><span class="onair"></span><b id="demoWho">מוכן לשידור</b> — נסו להחזיק את הכפתור (הדגמה, בלי מיקרופון)</div>
+    <div class="ptt-wrap">
+      <span class="ptt-ring"></span><span class="ptt-ring r2"></span><span class="ptt-ring r3"></span>
+      <button class="ptt" id="pttBtn" type="button" aria-label="החזיקו כדי לדמות שידור">לחץ<br>ודבר</button>
+    </div>
+    <div class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
 </section>
 
-<section class="reveal" id="features">
-  <h2>תכונות</h2>
-  <div class="feats">
-    <div class="card"><div class="ic">👥</div><h3>עד 10 אנשים בחדר</h3><p>משפחה, חברים, טיול, צוות בעבודה או אירוע — כולם באותו חדר.</p></div>
-    <div class="card"><div class="ic">📹</div><h3>שיחת וידאו</h3><p>מפעילים מצלמה וכולם רואים אותך, עם החלפה בין מצלמה קדמית לאחורית.</p></div>
-    <div class="card"><div class="ic">💬</div><h3>צ'אט כתוב</h3><p>הודעות כתובות לכל החדר, למי שלא יכול לדבר בקול.</p></div>
-    <div class="card"><div class="ic">🔳</div><h3>הזמנה ב-QR</h3><p>מציגים ברקוד ומי שסורק נכנס ישר לחדר, בלי להקליד כלום.</p></div>
-    <div class="card"><div class="ic">🎤</div><h3>מיקרופון פתוח</h3><p>לדבר חופשי בלי להחזיק את הכפתור, כמו בשיחה רגילה.</p></div>
-    <div class="card"><div class="ic">🚫</div><h3>בלי התקנה ובלי הרשמה</h3><p>רץ כולו בדפדפן. בלי חנות אפליקציות, בלי חשבון, בלי פרסומות.</p></div>
-  </div>
+<section class="reveal">
+  <h2>מה יש בפנים</h2>
+  <ul class="feats">
+    <li><b>עד 10 אנשים</b> באותו חדר</li>
+    <li><b>שיחת וידאו</b> עם החלפת מצלמה</li>
+    <li><b>צ'אט כתוב</b> למי שלא יכול לדבר</li>
+    <li><b>הזמנה ב-QR</b> — סורקים ונכנסים</li>
+    <li><b>מיקרופון פתוח</b> למי שמעדיף לדבר חופשי</li>
+    <li><b>בלי פרסומות</b>, בלי חשבון, בלי התקנה</li>
+  </ul>
 </section>
 
-<section class="reveal" id="screenshots">
-  <h2>צילומי מסך</h2>
+<section id="screenshots" class="reveal">
+  <h2>מהטלפון שלי</h2>
   <div class="shots">
     <figure><img src="screenshots/1-home.png" alt="מסך הבית: כתיבת שם ויצירת חדר" loading="lazy"><figcaption>יוצרים חדר</figcaption></figure>
     <figure><img src="screenshots/2-host-invite.png" alt="המארח מזמין עם קישור וקוד כניסה" loading="lazy"><figcaption>מזמינים בקישור</figcaption></figure>
     <figure><img src="screenshots/3-join.png" alt="המוזמן כותב שם ומצטרף" loading="lazy"><figcaption>מצטרפים בשם בלבד</figcaption></figure>
     <figure><img src="screenshots/4-talk-chat.png" alt="מישהו מדבר וצ'אט פעיל" loading="lazy"><figcaption>מדברים ומתכתבים</figcaption></figure>
-    <figure><img src="screenshots/5-on-air.png" alt="שידור עם הכפתור האדום" loading="lazy"><figcaption>לחץ ודבר</figcaption></figure>
-    <figure><img src="screenshots/6-video.png" alt="שיחת וידאו בחדר" loading="lazy"><figcaption>שיחת וידאו</figcaption></figure>
+    <figure><img src="screenshots/5-on-air.png" alt="שידור עם הכפתור האדום" loading="lazy"><figcaption>על האוויר</figcaption></figure>
+    <figure><img src="screenshots/6-video.png" alt="שיחת וידאו בחדר" loading="lazy"><figcaption>גם וידאו</figcaption></figure>
   </div>
 </section>
 
-<section class="privacy reveal">
-  <h2>פרטיות</h2>
-  <p>החיבור הוא P2P WebRTC — הקול והווידאו עוברים ישירות בין המכשירים ומוצפנים. מזהה החדר אקראי, וקוד הכניסה נמצא אחרי ה-<bdi>#</bdi> בקישור ההזמנה, כך שהוא אף פעם לא נשלח לשרת.</p>
-  <a class="cta" href="app/">🎙️ פתחו את הווקי-טוקי</a>
+<section class="reveal">
+  <h2>פרטיות, בקצרה</h2>
+  <p style="color:var(--dim);max-width:40rem">הקול והווידאו עוברים ישירות בין המכשירים (P2P WebRTC) ומוצפנים. קוד הכניסה נמצא אחרי ה-<bdi>#</bdi> בקישור ההזמנה, אז הוא לא נשלח לשום שרת — גם לא אליי.</p>
 </section>
 
+<div class="end reveal">
+  <p>יאללה, תנסו עם מישהו לידכם.</p>
+  <a class="cta" href="app/">פתחו את הווקי-טוקי</a>
+</div>
+
 <footer>
-  חינמי וקוד פתוח (MIT) · <a href="https://github.com/dor2500/walkie-talkie">הקוד ב-GitHub</a><br>
-  <a href="https://github.com/dor2500/walkie-talkie/blob/master/TERMS.md">תנאי שימוש</a> ·
-  <a href="https://github.com/dor2500/walkie-talkie/blob/master/PRIVACY.md">מדיניות פרטיות</a>
+  <span>בנה דור פריזאט · חינמי וקוד פתוח (MIT)</span>
+  <span><a href="https://github.com/dor2500/walkie-talkie">הקוד ב-GitHub</a> · <a href="https://github.com/dor2500/walkie-talkie/blob/master/TERMS.md">תנאי שימוש</a> · <a href="https://github.com/dor2500/walkie-talkie/blob/master/PRIVACY.md">פרטיות</a></span>
 </footer>
 </div>
 <script>
-// PTT demo (no microphone) + scroll reveal
 (function(){
   var demo=document.getElementById('demo'),btn=document.getElementById('pttBtn'),who=document.getElementById('demoWho');
-  function on(e){e.preventDefault();demo.classList.add('live');who.textContent='אתה משדר עכשיו 📡';}
+  function on(e){e.preventDefault();demo.classList.add('live');who.textContent='אתה משדר עכשיו';}
   function off(){demo.classList.remove('live');who.textContent='מוכן לשידור';}
   btn.addEventListener('pointerdown',on);
   ['pointerup','pointerleave','pointercancel'].forEach(function(ev){btn.addEventListener(ev,off);});
